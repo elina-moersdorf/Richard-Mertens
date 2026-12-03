@@ -1,0 +1,7 @@
+# Seiten bei jedem Aufruf neu prüfen lassen, damit Änderungen sofort sichtbar sind
+# (CSS, JS und Bilder werden über ?v= in den Dateinamen ohnehin neu geladen)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

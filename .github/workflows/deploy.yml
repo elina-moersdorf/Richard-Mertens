@@ -51,6 +51,9 @@ jobs:
       - name: Code holen
         uses: actions/checkout@v4
 
+      - name: Formularversand prüfen (ohne echte E-Mail)
+        run: bash .github/test-kontakt.sh
+
       - name: lftp installieren
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 

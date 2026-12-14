@@ -14,6 +14,9 @@
    4. Widerruf jederzeit über jedes Element mit [data-cc-open].
    5. window.rmConsent.has('marketing' | 'statistics') liefert anderen
       Skripten den aktuellen Stand (z. B. für erweiterte Conversions).
+   6. Seiten mit <html data-gtm-hold> (Online-Formular Scheidung): GTM lädt trotz
+      Einwilligung erst nach window.rmConsent.releaseGTM(), also nach dem Absenden.
+      Das Google-Tag liest Formularfelder sonst automatisch mit.
 
    Das offizielle GTM-Snippet steht bewusst NICHT ungefiltert im <head>:
    Es würde Google vor der Einwilligung laden. Es wird in loadGTM()
@@ -76,10 +79,16 @@
 
   // Lesezugriff für andere Skripte, z. B. ob die E-Mail-Adresse für erweiterte Conversions
   // in den dataLayer darf (nur mit Einwilligung in „Marketing“)
+  let gtmHold = document.documentElement.hasAttribute('data-gtm-hold');
   window.rmConsent = Object.freeze({
     has: (category) => {
       const current = readConsent();
       return Boolean(current && current[category]);
+    },
+    releaseGTM: () => {
+      gtmHold = false;
+      const current = readConsent();
+      if (current && (current.statistics || current.marketing)) loadGTM();
     },
   });
 
@@ -88,7 +97,7 @@
 
   // entspricht dem offiziellen GTM-Snippet, wird aber erst nach Einwilligung ausgeführt
   function loadGTM() {
-    if (gtmLoaded || !/^GTM-[A-Z0-9]+$/.test(GTM_ID)) return;
+    if (gtmLoaded || gtmHold || !/^GTM-[A-Z0-9]+$/.test(GTM_ID)) return;
     gtmLoaded = true;
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     const f = document.getElementsByTagName('script')[0];

@@ -225,6 +225,14 @@ html.lenis body { height: auto; }
   border-color: var(--rm-gold-light);
 }
 
+/* Zweitbutton auf hellem Grund */
+.btn--outline-dark {
+  background: transparent;
+  color: var(--rm-night);
+  border-color: var(--rm-night);
+}
+.btn--outline-dark:hover { background: var(--rm-stone); }
+
 /* Micro-Interactions: Pfeil rückt nach rechts, Hörer neigt sich leicht */
 .btn__arrow { transition: transform var(--dur-base) var(--ease-calm); }
 .btn:hover .btn__arrow,
@@ -447,9 +455,16 @@ html.lenis body { height: auto; }
     transition: transform var(--dur-base) var(--ease-calm);
   }
   .site-nav__links a:hover::after,
-  .site-nav__links a:focus-visible::after { transform: scaleX(1); }
+  .site-nav__links a:focus-visible::after,
+  .site-nav__links a[aria-current="page"]::after { transform: scaleX(1); }
+  .site-nav__links a { white-space: nowrap; }
 
   .site-nav__actions .icon-btn { display: none; }
+}
+/* schmale Laptops: Menüpunkte enger, damit alle in eine Zeile passen */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .site-nav__inner { gap: 24px; }
+  .site-nav__links { gap: 22px; }
 }
 
 /* =========================================================
@@ -638,10 +653,10 @@ html.lenis body { height: auto; }
   .hero__lead { font-size: 19px; line-height: 1.55; }
   .checklist li { font-size: 18px; }
 
+  /* Buttons untereinander und gleich breit */
   .hero__ctas {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 16px;
+    width: max-content;
+    gap: 14px;
   }
   .hero__ctas .btn { width: auto; }
 
@@ -1015,6 +1030,20 @@ button.text-link {
   font-size: 18px;
   line-height: 1.6;
   color: var(--rm-ink-2);
+}
+
+/* Button im Kästchen „Scheidung“: liegt über der Klickfläche von „Weiterlesen“ */
+.service__cta {
+  position: relative;
+  z-index: 1;
+  margin-top: 6px;
+  padding-inline: 14px;
+}
+@media (max-width: 374px) {
+  .service__cta { padding-inline: 8px; font-size: 15px; }
+  .service__cta .btn__arrow { display: none; }
+  .hero__ctas .btn,
+  .site-footer__ctas .btn { padding-inline: 12px; font-size: 16px; }
 }
 
 .services__more {
@@ -1684,6 +1713,202 @@ button.text-link {
 }
 
 /* =========================================================
+   ONLINE-FORMULAR SCHEIDUNG (online-scheidung.html)
+   Baut auf .contact-form auf. Ohne JavaScript stehen alle Schritte
+   und Zusatzfragen offen untereinander.
+   ========================================================= */
+.fhero {
+  padding-block: 48px 56px;
+  background: var(--rm-night);
+  color: var(--rm-white);
+}
+.fhero__inner { display: grid; gap: 20px; }
+.fhero__title {
+  font: 500 clamp(2rem, 1.5rem + 2.2vw, 3.1rem)/1.15 var(--font-serif);
+  text-wrap: balance;
+}
+.fhero__lead {
+  max-width: 660px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--rm-mist);
+}
+
+.fform { padding-block: 40px 80px; background: var(--rm-stone); }
+.fform__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.fform__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.fform__req { font-size: 15px; line-height: 1.5; color: var(--rm-ink-2); }
+.field__req { color: var(--rm-gold-dark); }
+.fform .field { align-content: start; }
+.fform .field input::placeholder,
+.fform .field textarea::placeholder { color: #6B7380; opacity: 1; }
+
+/* Schrittanzeige: mobil als Balken, am Desktop als Liste neben dem Formular */
+.fside { display: none; }
+.fprog { display: none; }
+.js .fprog { display: grid; gap: 10px; font-size: 15px; line-height: 1.3; }
+.fprog__bar { height: 3px; background: var(--rm-stone-line); }
+.fprog__bar span {
+  display: block;
+  width: 20%;
+  height: 100%;
+  background: var(--rm-gold);
+  transition: width var(--dur-base) var(--ease-calm);
+}
+
+.fstep { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.js .fstep:not(.is-current) { display: none; }
+.fstep__head { display: grid; gap: 8px; padding-bottom: 4px; }
+.fstep__title {
+  font: 500 clamp(1.55rem, 1.3rem + 1vw, 2rem)/1.2 var(--font-serif);
+  color: var(--rm-ink);
+}
+.fstep__title:focus { outline: none; }
+.fstep__lead { font-size: 17px; line-height: 1.55; color: var(--rm-ink-2); }
+.fstep__sub {
+  margin-top: 10px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rm-stone-line);
+  font: 600 1.2rem/1.3 var(--font-serif);
+  color: var(--rm-ink);
+}
+.fstep__head + .fstep__sub { margin-top: 0; padding-top: 0; border-top: 0; }
+.fstep__nav { display: grid; gap: 12px; margin-top: 8px; }
+.fstep__nav .btn { width: 100%; min-height: 58px; margin-top: 0; }
+.fstep__nav .btn--primary { order: -1; }
+html:not(.js) .fstep__nav [data-prev],
+html:not(.js) .fstep__nav [data-next] { display: none; }
+
+/* Auswahlfelder als eckige Schaltflächen */
+.choices { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.choices legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font: 600 15px/1.35 var(--font-sans);
+  color: var(--rm-ink);
+}
+.choices .field__hint { max-width: 62ch; margin: -4px 0 2px; }
+.choices__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice { position: relative; cursor: pointer; }
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice span {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 11px 18px;
+  border: 1px solid var(--rm-stone-line);
+  background: var(--rm-white);
+  font: 400 16px/1.3 var(--font-sans);
+  color: var(--rm-ink);
+  transition:
+    border-color var(--dur-fast) var(--ease-calm),
+    background-color var(--dur-fast) var(--ease-calm);
+}
+.choice:hover span { border-color: var(--rm-gold); }
+.choice input:checked + span {
+  border-color: var(--rm-night);
+  background: var(--rm-night);
+  color: var(--rm-white);
+}
+.choice input:focus-visible + span { outline: 2px solid var(--rm-gold); outline-offset: 2px; }
+
+/* Zusatzfragen, die erst nach einer bestimmten Antwort erscheinen */
+.cond { display: grid; gap: 20px; padding-left: 18px; border-left: 2px solid var(--rm-gold); }
+.js .cond:not(.is-open) { display: none; }
+.cond__note { font-size: 16px; line-height: 1.5; color: var(--rm-ink-2); }
+
+.fnotice {
+  padding: 18px 20px;
+  border-left: 2px solid var(--rm-gold);
+  background: var(--rm-stone);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--rm-ink);
+}
+.fdone {
+  display: grid;
+  gap: 14px;
+  padding: 28px 22px;
+  border-top: 2px solid var(--rm-gold);
+  background: var(--rm-white);
+}
+.fdone[hidden],
+.fform [hidden] { display: none; }
+
+@media (min-width: 600px) {
+  .fstep__nav { display: flex; justify-content: space-between; }
+  .fstep__nav .btn { width: auto; }
+  .fstep__nav .btn--primary { order: 0; margin-left: auto; }
+}
+@media (min-width: 768px) {
+  .fhero { padding-block: 64px 72px; }
+  .fform { padding-block: 56px 110px; }
+  .fstep { gap: 24px; }
+  .fdone { padding: 44px 40px; }
+}
+@media (min-width: 1000px) {
+  .js .fform__grid { grid-template-columns: 300px minmax(0, 1fr); gap: 64px; align-items: start; }
+  .js .fprog { display: none; }
+  .js .fside {
+    position: sticky;
+    top: calc(var(--nav-h) + 28px);
+    display: grid;
+    gap: 32px;
+  }
+  .fnav { margin: 0; padding: 0; border-top: 1px solid var(--rm-stone-line); list-style: none; }
+  .fnav li { border-bottom: 1px solid var(--rm-stone-line); }
+  .fnav__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    font: 400 17px/1.3 var(--font-sans);
+    color: var(--rm-ink-2);
+    text-align: left;
+    cursor: pointer;
+  }
+  .fnav__item:disabled { cursor: default; }
+  .fnav__item:not(:disabled):hover { color: var(--rm-ink); }
+  .fnav__item[aria-current="step"] {
+    padding-left: 16px;
+    box-shadow: inset 2px 0 0 var(--rm-gold);
+    font-weight: 600;
+    color: var(--rm-ink);
+  }
+  .fnav__no { min-width: 26px; font: 500 18px/1 var(--font-serif); color: var(--rm-gold-dark); }
+  .fside__box h2 { margin-bottom: 10px; font: 600 1.15rem/1.3 var(--font-serif); color: var(--rm-ink); }
+  .fside__box li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--rm-ink-2);
+  }
+  .fside__box li + li { margin-top: 6px; }
+  .fside__box li::before {
+    content: '';
+    position: absolute;
+    top: .72em;
+    left: 0;
+    width: 7px;
+    height: 1px;
+    background: var(--rm-gold);
+  }
+}
+
+/* =========================================================
    PROBLEME
    Vier Fragen im Raster; feine 1-px-Linien nur zwischen den Feldern
    ========================================================= */
@@ -1882,6 +2107,8 @@ button.text-link {
 }
 .site-footer a:hover { color: var(--rm-gold-light); }
 .site-footer a.btn { color: var(--rm-night); }
+.site-footer a.btn--outline-light { color: var(--rm-white); }
+.site-footer__ctas { display: grid; gap: 14px; width: 100%; }
 .site-footer__top {
   display: grid;
   justify-items: start;
@@ -1930,6 +2157,7 @@ button.text-link {
     align-items: end;
     padding-bottom: 56px;
   }
+  .site-footer__ctas { width: auto; }
   .site-footer__grid { grid-template-columns: 2fr 2fr 1fr; padding-block: 48px; }
 }
 

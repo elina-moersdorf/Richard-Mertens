@@ -249,7 +249,8 @@
     });
   }
 
-  /* ---------- Kontaktformular (kontakt.php auf dem eigenen Webspace) ---------- */
+  /* ---------- Formulare (kontakt.php auf dem eigenen Webspace) ----------
+     Kontaktformular und Online-Formular Scheidung; dessen Schritte steuert online-scheidung.js */
   const form = document.querySelector('.contact-form');
   if (form) {
     // Zeitstempel für den Spamschutz (zu schnell ausgefüllte Formulare werden verworfen)
@@ -326,11 +327,15 @@
        Anliegen, Nachricht und Anhänge nie. Ohne Einwilligung ist GTM gar nicht geladen;
        der Eintrag bleibt dann ungenutzt im Browser. */
     const trackLead = (email) => {
-      const data = { event: 'generate_lead', form_id: 'contact_form', form_language: LANG };
+      const data = { event: 'generate_lead', form_id: form.dataset.formId || 'contact_form', form_language: LANG };
       const consent = window.rmConsent;
-      if (email && consent && consent.has('marketing')) {
+      // data-no-user-data (Scheidungsformular): E-Mail-Adresse nie weitergeben
+      const allowed = !('noUserData' in form.dataset);
+      if (allowed && email && consent && consent.has('marketing')) {
         data.user_data = { email: String(email).trim().toLowerCase() };
       }
+      // Scheidungsformular: GTM lädt erst jetzt, wenn das Formular schon geleert ist
+      if (consent && consent.releaseGTM) consent.releaseGTM();
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(data);
     };
@@ -342,6 +347,8 @@
       if (sending) return;
       const invalid = fields.filter((f) => !validate(f));
       if (invalid.length) {
+        // mehrseitiges Formular: zuerst den Schritt mit dem Fehler zeigen
+        form.dispatchEvent(new CustomEvent('form:invalid', { detail: invalid[0] }));
         invalid[0].focus();
         return;
       }
@@ -367,9 +374,10 @@
           err.serverMessage = response.status === 400 ? result.message : '';
           throw err;
         }
-        if (result.sent) trackLead(email);              // nicht bei Schein-Erfolg für Spam-Bots
         form.reset();
+        if (result.sent) trackLead(email);              // nicht bei Schein-Erfolg für Spam-Bots
         status.textContent = T.success;
+        form.dispatchEvent(new CustomEvent('form:sent'));
       } catch (error) {
         status.classList.add('is-error');
         status.textContent = error.serverMessage || T.error;

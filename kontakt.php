@@ -1,6 +1,7 @@
 <?php
 /* =========================================================
-   Kontaktformular – Rechtsanwalt Richard Mertens
+   Formularversand – Rechtsanwalt Richard Mertens
+   Kontaktformular und Online-Formular Scheidung (online-scheidung.html).
    Versand direkt über den STRATO-Webspace, ohne Drittanbieter.
    Es werden KEINE Formulardaten auf dem Server gespeichert –
    die Anfrage geht ausschließlich per E-Mail an die Kanzlei.
@@ -28,6 +29,62 @@ const FILE_TYPES = [
     'docx' => ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/zip', 'application/octet-stream'],
 ];
 
+// Online-Formular Scheidung: Feldname => Bezeichnung in der E-Mail, gegliedert wie im Formular
+const DIVORCE_FIELDS = [
+    'Antragstellende Person' => [
+        'anrede'       => 'Anrede, Titel',
+        'vorname'      => 'Vorname',
+        'nachname'     => 'Nachname',
+        'geburtsname'  => 'Geburtsname',
+        'geburtsdatum' => 'Geburtsdatum',
+        'geburtsort'   => 'Geburtsort',
+        'staat'        => 'Staatsangehörigkeit(en)',
+        'strasse'      => 'Straße und Hausnummer',
+        'ort'          => 'PLZ und Ort',
+        'email'        => 'E-Mail',
+        'phone'        => 'Telefon',
+    ],
+    'Ehepartner' => [
+        'p_anrede'           => 'Anrede, Titel',
+        'p_vorname'          => 'Vorname',
+        'p_nachname'         => 'Nachname',
+        'p_geburtsname'      => 'Geburtsname',
+        'p_geburtsdatum'     => 'Geburtsdatum',
+        'p_geburtsort'       => 'Geburtsort',
+        'p_staat'            => 'Staatsangehörigkeit(en)',
+        'p_anschrift_gleich' => 'Dieselbe Anschrift',
+        'p_strasse'          => 'Straße und Hausnummer',
+        'p_ort'              => 'PLZ und Ort',
+        'p_email'            => 'E-Mail',
+        'p_phone'            => 'Telefon',
+    ],
+    'Ehe und Trennung' => [
+        'ehe_datum'          => 'Datum der Eheschließung',
+        'ehe_ort'            => 'Ort der Eheschließung',
+        'ehe_aufenthalt'     => 'Aufenthalt bei Eheschließung',
+        'ehe_aufenthalt_ort' => 'Ort und Land',
+        'tr_datum'           => 'Datum der Trennung',
+        'tr_ort'             => 'Letzter gemeinsamer Aufenthaltsort',
+        'tr_art'             => 'Art der Trennung',
+        'zustimmung'         => 'Ehepartner stimmt der Scheidung zu',
+        'schwanger'          => 'Schwangerschaft',
+        'geburtstermin'      => 'Voraussichtlicher Geburtstermin',
+    ],
+    'Einkommen und Regelungen' => [
+        'netto'                   => 'Monatliches Nettoeinkommen',
+        'p_netto'                 => 'Monatliches Nettoeinkommen Ehepartner',
+        'va'                      => 'Regelung zum Versorgungsausgleich',
+        'va_art'                  => 'Gewünschte Regelung',
+        'va_text'                 => 'Erläuterung',
+        'ehevertrag'              => 'Ehevertrag',
+        'unterhaltspflicht'       => 'Weitere Unterhaltspflichten',
+        'unterhaltspflicht_text'  => 'Erläuterung',
+        'wegzug'                  => 'Wegzug ins Ausland geplant',
+        'wegzug_text'             => 'Erläuterung',
+    ],
+];
+const DIVORCE_REQUIRED = ['vorname', 'nachname', 'email', 'p_vorname', 'p_nachname', 'netto', 'p_netto'];
+
 $wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 // Sprache des Formulars: Deutsch (Startseite), Englisch (/en/) oder Russisch (/ru/).
 // Ist $_POST leer (Upload zu groß), wird sie aus der aufrufenden Seite abgeleitet.
@@ -36,6 +93,10 @@ if ($lang === '' && preg_match('#/(en|ru)/#', (string)parse_url($_SERVER['HTTP_R
     $lang = $m[1];
 }
 $lang = in_array($lang, ['en', 'ru'], true) ? $lang : 'de';
+
+// Welches Formular? Auch hier hilft bei leerem $_POST die aufrufende Seite.
+$isDivorce = ($_POST['formular'] ?? '') === 'scheidung'
+    || (empty($_POST) && str_contains((string)parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH), 'online-scheidung'));
 
 const LANG_NAMES = ['de' => 'Deutsch', 'en' => 'Englisch', 'ru' => 'Russisch'];
 const TARGETS    = [   // ohne JavaScript: Bestätigungsseite bzw. zurück zum Formular
@@ -48,13 +109,13 @@ const TARGETS    = [   // ohne JavaScript: Bestätigungsseite bzw. zurück zum F
 // für Spam-Bots) – script.js löst nur dann das Conversion-Ereignis aus.
 function respond(bool $ok, string $message, bool $json, bool $sent = false): never
 {
-    global $lang;
+    global $lang, $isDivorce;
     if ($json) {
         header('Content-Type: application/json; charset=utf-8');
         http_response_code($ok ? 200 : 400);
         echo json_encode(['success' => $ok, 'sent' => $sent, 'message' => $message], JSON_UNESCAPED_UNICODE);
     } else {
-        header('Location: ' . TARGETS[$lang][$ok ? 0 : 1], true, 303);
+        header('Location: ' . ($isDivorce && !$ok ? 'online-scheidung.html' : TARGETS[$lang][$ok ? 0 : 1]), true, 303);
     }
     exit;
 }
@@ -98,21 +159,27 @@ if ($ts > 0 && (time() - intdiv($ts, 1000)) < MIN_SECONDS) {
 
 /* ---------- Eingaben prüfen ---------- */
 $clean = static fn(string $key, int $max): string =>
-    mb_substr(trim(str_replace(["\r", "\n"], ' ', (string)($_POST[$key] ?? ''))), 0, $max);
+    mb_substr(trim(str_replace(["\r", "\n"], ' ', is_string($_POST[$key] ?? '') ? (string)($_POST[$key] ?? '') : '')), 0, $max);
 
 $name    = $clean('name', 120);
 $phone   = $clean('phone', 40);
 $email   = $clean('email', 160);
 $topic   = $clean('anliegen', 60);
-$message = mb_substr(trim((string)($_POST['message'] ?? '')), 0, 5000);
+$message = mb_substr(trim(is_string($_POST['message'] ?? '') ? (string)($_POST['message'] ?? '') : ''), 0, 5000);
 
-if ($name === '' || $message === '' || !in_array($topic, TOPICS, true)) {
+if ($isDivorce) {
+    foreach (DIVORCE_REQUIRED as $key) {
+        if ($clean($key, 300) === '') {
+            respond(false, 'Bitte füllen Sie alle Pflichtfelder aus.', $wantsJson);
+        }
+    }
+} elseif ($name === '' || $message === '' || !in_array($topic, TOPICS, true)) {
     respond(false, 'Bitte füllen Sie alle Pflichtfelder aus.', $wantsJson);
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(false, 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', $wantsJson);
 }
-if ($phone !== '' && !preg_match('/^[0-9 +()\/.\-]{5,40}$/', $phone)) {
+if (!$isDivorce && $phone !== '' && !preg_match('/^[0-9 +()\/.\-]{5,40}$/', $phone)) {
     respond(false, 'Bitte prüfen Sie die Telefonnummer.', $wantsJson);
 }
 
@@ -154,22 +221,43 @@ if (is_array($upload) && is_array($upload['name'])) {
 
 /* ---------- E-Mail an die Kanzlei ---------- */
 $subject = mb_encode_mimeheader(
-    'Neue Anfrage über die Website' . ($lang !== 'de' ? ' (' . LANG_NAMES[$lang] . ')' : '') . ': ' . $topic,
+    $isDivorce
+        ? 'Neues Online-Formular Scheidung über die Website'
+        : 'Neue Anfrage über die Website' . ($lang !== 'de' ? ' (' . LANG_NAMES[$lang] . ')' : '') . ': ' . $topic,
     'UTF-8',
     'B'
 );
+$sentAt = "-------------------------------------\n"
+        . 'Gesendet am ' . date('d.m.Y \u\m H:i') . " Uhr\n";
+$fileList = $attachments ? implode(', ', array_column($attachments, 'name')) : '–';
 
-$body = "Neue Anfrage über das Kontaktformular\n"
-      . "=====================================\n\n"
-      . "Name:     {$name}\n"
-      . "E-Mail:   {$email}\n"
-      . "Telefon:  " . ($phone !== '' ? $phone : '–') . "\n"
-      . "Anliegen: {$topic}\n"
-      . 'Sprache:  ' . ($lang === 'de' ? 'Deutsch' : LANG_NAMES[$lang] . ' (Anfrage über die ' . ['en' => 'englische', 'ru' => 'russische'][$lang] . ' Seite)') . "\n\n"
-      . "Nachricht:\n{$message}\n\n"
-      . 'Anhänge:  ' . ($attachments ? implode(', ', array_column($attachments, 'name')) : '–') . "\n\n"
-      . "-------------------------------------\n"
-      . 'Gesendet am ' . date('d.m.Y \u\m H:i') . " Uhr\n";
+if ($isDivorce) {
+    $body = "Neues Online-Formular Scheidung\n"
+          . "=====================================\n";
+    foreach (DIVORCE_FIELDS as $section => $fields) {
+        $body .= "\n" . mb_strtoupper($section) . "\n";
+        foreach ($fields as $key => $label) {
+            $value = $clean($key, 1000);
+            $body .= "{$label}: " . ($value !== '' ? $value : '–') . "\n";
+        }
+    }
+    $ways = array_intersect(['E-Mail', 'Telefon', 'Post'], (array)($_POST['kontaktweg'] ?? []));
+    $body .= "\nWÜNSCHE UND ANMERKUNGEN\n" . ($message !== '' ? $message : '–') . "\n\n"
+           . 'Gewünschter Kontaktweg: ' . ($ways ? implode(', ', $ways) : '–') . "\n"
+           . "Anhänge: {$fileList}\n\n"
+           . $sentAt;
+} else {
+    $body = "Neue Anfrage über das Kontaktformular\n"
+          . "=====================================\n\n"
+          . "Name:     {$name}\n"
+          . "E-Mail:   {$email}\n"
+          . "Telefon:  " . ($phone !== '' ? $phone : '–') . "\n"
+          . "Anliegen: {$topic}\n"
+          . 'Sprache:  ' . ($lang === 'de' ? 'Deutsch' : LANG_NAMES[$lang] . ' (Anfrage über die ' . ['en' => 'englische', 'ru' => 'russische'][$lang] . ' Seite)') . "\n\n"
+          . "Nachricht:\n{$message}\n\n"
+          . "Anhänge:  {$fileList}\n\n"
+          . $sentAt;
+}
 
 $headers = [
     'From'         => mb_encode_mimeheader(SITE_NAME, 'UTF-8', 'B') . ' <' . MAIL_FROM . '>',

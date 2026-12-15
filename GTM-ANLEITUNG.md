@@ -60,8 +60,9 @@ Spam-Bots) schreibt `script.js` in den `dataLayer`:
 Beim Online-Formular Scheidung (`form_id: 'divorce_form'`) fehlt `user_data` immer: Google schließt
 Conversions zu „Divorce or marital separation“ von erweiterten Conversions aus
 (https://support.google.com/adspolicy/answer/7475709).
-Deshalb lädt GTM auf dieser Seite (`<html data-gtm-hold>`) auch mit Einwilligung erst nach dem Absenden;
-sonst würde das Google-Tag die Formularfelder automatisch erkennen.
+GTM lädt auf der Seite wie überall nach der Einwilligung (`<html data-protect-form>`). Damit das Google-Tag
+die Formularfelder nicht automatisch ausliest, bleibt `ad_user_data` bis nach dem Absenden auf `denied`, und
+`script.js` löst kein `submit`-Ereignis aus. GTM-Trigger „Formularübermittlung“ greifen dort deshalb nicht.
 
 Die E-Mail-Adresse ist bereits getrimmt und kleingeschrieben. Name, Telefon, Anliegen,
 Nachricht und Anhänge kommen nie in den `dataLayer`.

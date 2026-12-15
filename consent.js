@@ -14,9 +14,11 @@
    4. Widerruf jederzeit über jedes Element mit [data-cc-open].
    5. window.rmConsent.has('marketing' | 'statistics') liefert anderen
       Skripten den aktuellen Stand (z. B. für erweiterte Conversions).
-   6. Seiten mit <html data-gtm-hold> (Online-Formular Scheidung): GTM lädt trotz
-      Einwilligung erst nach window.rmConsent.releaseGTM(), also nach dem Absenden.
-      Das Google-Tag liest Formularfelder sonst automatisch mit.
+   6. Seiten mit <html data-protect-form> (Online-Formular Scheidung): GTM lädt wie
+      überall nach der Einwilligung. „ad_user_data“ bleibt aber abgelehnt, bis das
+      Formular gesendet und geleert ist (window.rmConsent.formCleared()). Das Google-Tag
+      liest E-Mail-Adressen in Formularen sonst automatisch mit; bei Scheidung untersagt
+      Google das. script.js löst dort außerdem kein „submit“-Ereignis aus.
 
    Das offizielle GTM-Snippet steht bewusst NICHT ungefiltert im <head>:
    Es würde Google vor der Einwilligung laden. Es wird in loadGTM()
@@ -79,16 +81,17 @@
 
   // Lesezugriff für andere Skripte, z. B. ob die E-Mail-Adresse für erweiterte Conversions
   // in den dataLayer darf (nur mit Einwilligung in „Marketing“)
-  let gtmHold = document.documentElement.hasAttribute('data-gtm-hold');
+  let protectForm = document.documentElement.hasAttribute('data-protect-form');
   window.rmConsent = Object.freeze({
     has: (category) => {
       const current = readConsent();
       return Boolean(current && current[category]);
     },
-    releaseGTM: () => {
-      gtmHold = false;
+    formCleared: () => {
+      if (!protectForm) return;
+      protectForm = false;
       const current = readConsent();
-      if (current && (current.statistics || current.marketing)) loadGTM();
+      if (current && current.marketing) gtag('consent', 'update', { ad_user_data: 'granted' });
     },
   });
 
@@ -97,7 +100,7 @@
 
   // entspricht dem offiziellen GTM-Snippet, wird aber erst nach Einwilligung ausgeführt
   function loadGTM() {
-    if (gtmLoaded || gtmHold || !/^GTM-[A-Z0-9]+$/.test(GTM_ID)) return;
+    if (gtmLoaded || !/^GTM-[A-Z0-9]+$/.test(GTM_ID)) return;
     gtmLoaded = true;
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     const f = document.getElementsByTagName('script')[0];
@@ -111,7 +114,7 @@
     gtag('consent', 'update', {
       analytics_storage: record.statistics ? 'granted' : 'denied',
       ad_storage: record.marketing ? 'granted' : 'denied',
-      ad_user_data: record.marketing ? 'granted' : 'denied',
+      ad_user_data: record.marketing && !protectForm ? 'granted' : 'denied',
       ad_personalization: record.marketing ? 'granted' : 'denied',
     });
     window.dataLayer.push({
@@ -148,7 +151,7 @@
       gtag('consent', 'update', {
         analytics_storage: record.statistics ? 'granted' : 'denied',
         ad_storage: record.marketing ? 'granted' : 'denied',
-        ad_user_data: record.marketing ? 'granted' : 'denied',
+        ad_user_data: record.marketing && !protectForm ? 'granted' : 'denied',
         ad_personalization: record.marketing ? 'granted' : 'denied',
       });
       // bereits geladene Dienste lassen sich nur durch Neuladen sicher beenden

@@ -334,15 +334,15 @@
       if (allowed && email && consent && consent.has('marketing')) {
         data.user_data = { email: String(email).trim().toLowerCase() };
       }
-      // Scheidungsformular: GTM lädt erst jetzt, wenn das Formular schon geleert ist
-      if (consent && consent.releaseGTM) consent.releaseGTM();
+      // Scheidungsformular: Das Formular ist jetzt geleert, die Conversion darf normal zählen
+      if (consent && consent.formCleared) consent.formCleared();
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(data);
     };
 
     let sending = false;   // schützt vor doppeltem Absenden (Doppelklick, Enter-Taste)
 
-    form.addEventListener('submit', async (event) => {
+    const send = async (event) => {
       event.preventDefault();
       if (sending) return;
       const invalid = fields.filter((f) => !validate(f));
@@ -385,7 +385,11 @@
         sending = false;
         submit.disabled = false;
       }
-    });
+    };
+    form.addEventListener('submit', send);
+    // Scheidungsformular: schon den Klick abfangen (auch die Enter-Taste löst ihn aus), damit kein
+    // „submit“-Ereignis entsteht. Daran hängt die automatische E-Mail-Erkennung des Google-Tags.
+    if ('noUserData' in form.dataset) submit.addEventListener('click', send);
   }
 
   /* ---------- Große Überschriften in einer Zeile ----------

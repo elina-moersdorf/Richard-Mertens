@@ -112,14 +112,6 @@
     done.querySelector('.fstep__title').focus({ preventScroll: true });
   });
 
-  // Google lädt auf dieser Seite erst nach dem Absenden. Wer aus einer Anzeige kommt und zur
-  // Startseite wechselt, nimmt die Klick-ID deshalb im Link mit (nur mit Einwilligung in „Marketing“).
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href^="./"]');
-    if (!link || !/[?&](gclid|gbraid|wbraid)=/.test(location.search)) return;
-    if (window.rmConsent && window.rmConsent.has('marketing')) link.search = location.search;
-  });
-
   syncConditions();
   show(0, false);
 })();

@@ -279,8 +279,7 @@ html.lenis body { height: auto; }
   gap: 28px;
 }
 .topbar__list li,
-.topbar__list a,
-.topbar__note {
+.topbar__list a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -307,7 +306,7 @@ html.lenis body { height: auto; }
 @media (max-width: 639px) {
   .topbar { display: block; }
   .topbar__list { display: none; }
-  .topbar .lang-switch { display: flex; margin-right: -4px; }
+  .topbar .lang-switch { display: flex; margin: 0 -4px 0 auto; }
   .topbar .lang-switch a { min-height: 40px; }
   .site-nav .lang-switch--nav { display: none; }
 }

@@ -23,7 +23,10 @@
   <meta property="og:description" content="Адвокат в Берлине с акцентом на семейное право, консультации на русском языке: развод, алименты, имущество и международные семейные дела – лично или онлайн.">
   <meta property="og:url" content="https://mertens-rechtsanwalt.de/ru/">
   <meta property="og:image" content="https://mertens-rechtsanwalt.de/assets/img/richard-hero-1600.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1067">
   <meta property="og:image:alt" content="Адвокат Рихард Мертенс в своём офисе на Курфюрстендамм в Берлине">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:locale:alternate" content="en_GB">
@@ -39,32 +42,81 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LegalService",
-    "name": "Rechtsanwalt Richard Mertens, LL.M.",
-    "description": "Адвокат с акцентом на семейное право в Берлине",
-    "url": "https://mertens-rechtsanwalt.de/ru/",
-    "image": "https://mertens-rechtsanwalt.de/assets/img/richard-hero-1600.jpg",
-    "telephone": "+49 30 98312332",
-    "email": "info@mertens-rechtsanwalt.de",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Kurfürstendamm 216",
-      "postalCode": "10719",
-      "addressLocality": "Berlin",
-      "addressCountry": "DE"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Berlin"
-    },
-    "knowsLanguage": [
-      "de",
-      "en",
-      "ru"
-    ],
-    "sameAs": [
-      "https://www.anwalt.de/richard-mertens",
-      "https://www.linkedin.com/in/richard-mertens-ll-m-89aaa8364/"
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": "https://mertens-rechtsanwalt.de/#kanzlei",
+        "name": "Rechtsanwalt Richard Mertens, LL.M.",
+        "description": "Адвокат с акцентом на семейное право в Берлине",
+        "url": "https://mertens-rechtsanwalt.de/",
+        "image": "https://mertens-rechtsanwalt.de/assets/img/richard-hero-1600.jpg",
+        "telephone": "+49 30 98312332",
+        "email": "info@mertens-rechtsanwalt.de",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kurfürstendamm 216",
+          "postalCode": "10719",
+          "addressLocality": "Berlin",
+          "addressCountry": "DE"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Berlin"
+          },
+          {
+            "@type": "Country",
+            "name": "Германия"
+          }
+        ],
+        "knowsLanguage": [
+          "de",
+          "en",
+          "ru"
+        ],
+        "sameAs": [
+          "https://www.anwalt.de/richard-mertens",
+          "https://www.linkedin.com/in/richard-mertens-ll-m-89aaa8364/"
+        ],
+        "knowsAbout": [
+          "Развод в Германии",
+          "Алименты",
+          "Раздел имущества",
+          "Опека и общение с детьми",
+          "Международное семейное право",
+          "Защита от домашнего насилия"
+        ],
+        "founder": {
+          "@type": "Person",
+          "@id": "https://mertens-rechtsanwalt.de/#richard-mertens",
+          "name": "Richard Mertens",
+          "honorificSuffix": "LL.M.",
+          "jobTitle": "Адвокат",
+          "knowsLanguage": [
+            "de",
+            "en",
+            "ru"
+          ],
+          "sameAs": [
+            "https://www.anwalt.de/richard-mertens",
+            "https://www.linkedin.com/in/richard-mertens-ll-m-89aaa8364/"
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mertens-rechtsanwalt.de/#website",
+        "url": "https://mertens-rechtsanwalt.de/",
+        "name": "Rechtsanwalt Richard Mertens",
+        "inLanguage": [
+          "de",
+          "en",
+          "ru"
+        ],
+        "publisher": {
+          "@id": "https://mertens-rechtsanwalt.de/#kanzlei"
+        }
+      }
     ]
   }
   </script>
@@ -106,8 +158,7 @@
         <li><a href="#process">Порядок работы</a></li>
         <li><a href="#about">Обо мне</a></li>
         <li><a href="#faq">Вопросы</a></li>
-        <!-- Formular gibt es vorerst nur auf Deutsch; sobald /ru/ ein eigenes hat, Link und Text anpassen -->
-        <li><a href="../online-scheidung" hreflang="de">Онлайн-развод (DE)</a></li>
+        <li><a href="online-divorce">Онлайн-развод</a></li>
       </ul>
 
       <div class="site-nav__actions">
@@ -161,6 +212,10 @@
             <div class="hero__ctas">
               <a class="btn btn--primary btn--lg" href="#enquiry">
                 Отправить запрос
+                <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn--outline-light btn--lg" href="online-divorce">
+                Подготовить развод онлайн
                 <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
             </div>
@@ -317,6 +372,10 @@
             <svg class="icon service__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
             <h3 class="service__title" id="svc-divorce-title">Развод</h3>
             <p class="service__text">От&nbsp;года раздельного проживания до&nbsp;подачи заявления о&nbsp;разводе: я&nbsp;вместе с&nbsp;Вами выясняю, что нужно урегулировать, и&nbsp;представляю Ваши интересы.</p>
+            <a class="btn btn--outline-dark service__cta" href="online-divorce">
+              Подготовить развод онлайн
+              <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
             <button class="service__toggle" type="button" aria-expanded="false" aria-controls="svc-divorce"><span class="service__toggle-label">Читать далее</span><span class="service__plus" aria-hidden="true"></span></button>
           </article>
           <section class="service__panel" id="svc-divorce" aria-labelledby="svc-divorce-title">
@@ -818,10 +877,16 @@
     <div class="container">
       <div class="site-footer__top">
         <p class="site-footer__claim" data-fit>Вам не&nbsp;нужно проходить этот путь в&nbsp;одиночку.</p>
-        <a class="btn btn--primary btn--lg" href="#enquiry">
-          Отправить запрос
-          <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+        <div class="site-footer__ctas">
+          <a class="btn btn--primary btn--lg" href="#enquiry">
+            Отправить запрос
+            <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn--outline-light btn--lg" href="online-divorce">
+            Подготовить развод онлайн
+            <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
       </div>
 
       <div class="site-footer__grid">

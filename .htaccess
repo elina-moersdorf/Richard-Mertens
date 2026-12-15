@@ -1,17 +1,38 @@
-# Seiten bei jedem Aufruf neu prüfen lassen, damit Änderungen sofort sichtbar sind
-# (CSS, JS und Bilder werden über ?v= in den Dateinamen ohnehin neu geladen)
+# Seiten bei jedem Aufruf neu prüfen lassen, damit Änderungen sofort sichtbar sind.
+# CSS, JS, Schriften und Bilder dürfen Browser behalten (CSS/JS werden über ?v= neu geladen).
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|php)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpg|png|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# Texte komprimiert übertragen (schnellere Ladezeit)
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml
+  </IfModule>
 </IfModule>
 
 # Adressen ohne „.html“, z. B. /online-scheidung, /impressum, /en/privacy.
-# Neue Unterseiten hier in BEIDEN Regeln ergänzen.
+# Neue Unterseiten hier in ALLEN DREI Regeln ergänzen.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # alte Adressen dauerhaft weiterleiten (nur direkte Aufrufe, sonst Endlosschleife)
+  # nur eine Adresse für Suchmaschinen: ohne www
+  RewriteCond %{HTTP_HOST} ^www\.mertens-rechtsanwalt\.de$ [NC]
+  RewriteRule ^(.*)$ https://mertens-rechtsanwalt.de/$1 [R=301,L]
+  # /index.html, /en/index.html → / und /en/ (nur direkte Aufrufe, sonst Endlosschleife)
+  RewriteCond %{THE_REQUEST} index\.html[\s?]
+  RewriteRule ^((?:en|ru)/)?index\.html$ https://mertens-rechtsanwalt.de/$1 [R=301,L]
+  # alte Adressen mit .html dauerhaft weiterleiten
   RewriteCond %{THE_REQUEST} \.html[\s?]
-  RewriteRule ^(online-scheidung|impressum|datenschutz|danke|(?:en|ru)/(?:legal-notice|privacy|thank-you))\.html$ https://mertens-rechtsanwalt.de/$1 [R=301,L]
-  RewriteRule ^(online-scheidung|impressum|datenschutz|danke|(?:en|ru)/(?:legal-notice|privacy|thank-you))$ $1.html [L]
+  RewriteRule ^(online-scheidung|impressum|datenschutz|danke|(?:en|ru)/(?:online-divorce|legal-notice|privacy|thank-you))\.html$ https://mertens-rechtsanwalt.de/$1 [R=301,L]
+  # Schrägstrich am Ende entfernen
+  RewriteRule ^(online-scheidung|impressum|datenschutz|danke|(?:en|ru)/(?:online-divorce|legal-notice|privacy|thank-you))/$ https://mertens-rechtsanwalt.de/$1 [R=301,L]
+  RewriteRule ^(online-scheidung|impressum|datenschutz|danke|(?:en|ru)/(?:online-divorce|legal-notice|privacy|thank-you))$ $1.html [L]
 </IfModule>

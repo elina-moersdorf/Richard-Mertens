@@ -36,6 +36,21 @@ expect 'Monatliches Nettoeinkommen Ehepartner: 2000' "$mail"
 expect 'Datum der Trennung: Mai 2025' "$mail"
 expect 'filename="test.pdf"' "$mail"
 
+# 2b. Russische Fassung: Sprache im Betreff, kyrillische Namen, Antworten auf Deutsch
+out=$(send -F formular=scheidung -F lang=ru -F vorname=Анна -F nachname=Иванова -F email=test@example.org \
+  -F p_vorname=Иван -F p_nachname=Иванов -F phone='030 123456' -F tr_datum='май 2025' -F netto=2400 -F p_netto=2000 -F zustimmung=Ja)
+expect '"sent":true' "$out"
+subject=$(python3 -c 'import sys, email, email.policy; print(email.message_from_binary_file(open(sys.argv[1], "rb"), policy=email.policy.default)["subject"])' "$tmp/mail.txt")
+expect 'Neues Scheidungsformular (Russisch): Анна Иванова' "$subject"
+expect 'Sprache des Formulars: Russisch' "$(cat "$tmp/mail.txt")"
+expect 'Datum der Trennung: май 2025' "$(cat "$tmp/mail.txt")"
+# … ohne JavaScript: Weiterleitung in der richtigen Sprache
+for paar in 'en|en/online-divorce' 'ru|ru/online-divorce' 'de|online-scheidung'; do
+  ziel=$(curl -s -o /dev/null -w '%{redirect_url}' -F formular=scheidung -F "lang=${paar%%|*}" http://127.0.0.1:8099/kontakt.php)
+  [ "$ziel" = "http://127.0.0.1:8099/${paar#*|}" ] || { echo "FEHLER: Weiterleitung $ziel statt ${paar#*|}"; exit 1; }
+done
+rm -f "$tmp/mail.txt"
+
 # 3. Pflichtfeld fehlt
 out=$(send -F formular=scheidung -F vorname=Max -F email=test@example.org)
 expect '"success":false' "$out"

@@ -23,7 +23,10 @@
   <meta property="og:description" content="Family law advice in English on Berlin’s Kurfürstendamm: divorce, maintenance, assets and international family matters – in person or online.">
   <meta property="og:url" content="https://mertens-rechtsanwalt.de/en/">
   <meta property="og:image" content="https://mertens-rechtsanwalt.de/assets/img/richard-hero-1600.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1067">
   <meta property="og:image:alt" content="Lawyer Richard Mertens in his office on Kurfürstendamm, Berlin">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:locale:alternate" content="ru_RU">
@@ -37,32 +40,81 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LegalService",
-    "name": "Rechtsanwalt Richard Mertens, LL.M.",
-    "description": "Lawyer with a focus on family law in Berlin",
-    "url": "https://mertens-rechtsanwalt.de/en/",
-    "image": "https://mertens-rechtsanwalt.de/assets/img/richard-hero-1600.jpg",
-    "telephone": "+49 30 98312332",
-    "email": "info@mertens-rechtsanwalt.de",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Kurfürstendamm 216",
-      "postalCode": "10719",
-      "addressLocality": "Berlin",
-      "addressCountry": "DE"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Berlin"
-    },
-    "knowsLanguage": [
-      "de",
-      "en",
-      "ru"
-    ],
-    "sameAs": [
-      "https://www.anwalt.de/richard-mertens",
-      "https://www.linkedin.com/in/richard-mertens-ll-m-89aaa8364/"
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": "https://mertens-rechtsanwalt.de/#kanzlei",
+        "name": "Rechtsanwalt Richard Mertens, LL.M.",
+        "description": "Lawyer with a focus on family law in Berlin",
+        "url": "https://mertens-rechtsanwalt.de/",
+        "image": "https://mertens-rechtsanwalt.de/assets/img/richard-hero-1600.jpg",
+        "telephone": "+49 30 98312332",
+        "email": "info@mertens-rechtsanwalt.de",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kurfürstendamm 216",
+          "postalCode": "10719",
+          "addressLocality": "Berlin",
+          "addressCountry": "DE"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Berlin"
+          },
+          {
+            "@type": "Country",
+            "name": "Germany"
+          }
+        ],
+        "knowsLanguage": [
+          "de",
+          "en",
+          "ru"
+        ],
+        "sameAs": [
+          "https://www.anwalt.de/richard-mertens",
+          "https://www.linkedin.com/in/richard-mertens-ll-m-89aaa8364/"
+        ],
+        "knowsAbout": [
+          "Divorce in Germany",
+          "Maintenance",
+          "Equalisation of accrued gains",
+          "Custody and contact",
+          "International family law",
+          "Protection from domestic violence"
+        ],
+        "founder": {
+          "@type": "Person",
+          "@id": "https://mertens-rechtsanwalt.de/#richard-mertens",
+          "name": "Richard Mertens",
+          "honorificSuffix": "LL.M.",
+          "jobTitle": "Lawyer",
+          "knowsLanguage": [
+            "de",
+            "en",
+            "ru"
+          ],
+          "sameAs": [
+            "https://www.anwalt.de/richard-mertens",
+            "https://www.linkedin.com/in/richard-mertens-ll-m-89aaa8364/"
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mertens-rechtsanwalt.de/#website",
+        "url": "https://mertens-rechtsanwalt.de/",
+        "name": "Rechtsanwalt Richard Mertens",
+        "inLanguage": [
+          "de",
+          "en",
+          "ru"
+        ],
+        "publisher": {
+          "@id": "https://mertens-rechtsanwalt.de/#kanzlei"
+        }
+      }
     ]
   }
   </script>
@@ -104,8 +156,7 @@
         <li><a href="#process">Process</a></li>
         <li><a href="#about">About me</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <!-- Form is only available in German for now; once /en/ has its own, change link and text -->
-        <li><a href="../online-scheidung" hreflang="de">Online divorce (DE)</a></li>
+        <li><a href="online-divorce">Online divorce</a></li>
       </ul>
 
       <div class="site-nav__actions">
@@ -159,6 +210,10 @@
             <div class="hero__ctas">
               <a class="btn btn--primary btn--lg" href="#enquiry">
                 No-obligation enquiry
+                <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn--outline-light btn--lg" href="online-divorce">
+                Prepare your divorce online
                 <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
             </div>
@@ -315,6 +370,10 @@
             <svg class="icon service__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
             <h3 class="service__title" id="svc-divorce-title">Divorce</h3>
             <p class="service__text">From the one-year separation period to filing for divorce: I work out with you what needs to be settled and represent your interests.</p>
+            <a class="btn btn--outline-dark service__cta" href="online-divorce">
+              Prepare your divorce online
+              <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
             <button class="service__toggle" type="button" aria-expanded="false" aria-controls="svc-divorce"><span class="service__toggle-label">Read more</span><span class="service__plus" aria-hidden="true"></span></button>
           </article>
           <section class="service__panel" id="svc-divorce" aria-labelledby="svc-divorce-title">
@@ -816,10 +875,16 @@
     <div class="container">
       <div class="site-footer__top">
         <p class="site-footer__claim" data-fit>You don’t have to walk this path alone.</p>
-        <a class="btn btn--primary btn--lg" href="#enquiry">
-          No-obligation enquiry
-          <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+        <div class="site-footer__ctas">
+          <a class="btn btn--primary btn--lg" href="#enquiry">
+            No-obligation enquiry
+            <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn--outline-light btn--lg" href="online-divorce">
+            Prepare your divorce online
+            <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
       </div>
 
       <div class="site-footer__grid">

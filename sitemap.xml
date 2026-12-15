@@ -4,7 +4,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mertens-rechtsanwalt.de/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://mertens-rechtsanwalt.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mertens-rechtsanwalt.de/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://mertens-rechtsanwalt.de/ru/"/>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://mertens-rechtsanwalt.de/en/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://mertens-rechtsanwalt.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mertens-rechtsanwalt.de/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://mertens-rechtsanwalt.de/ru/"/>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://mertens-rechtsanwalt.de/ru/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://mertens-rechtsanwalt.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mertens-rechtsanwalt.de/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://mertens-rechtsanwalt.de/ru/"/>
@@ -28,6 +28,26 @@
   </url>
   <url>
     <loc>https://mertens-rechtsanwalt.de/online-scheidung</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mertens-rechtsanwalt.de/online-scheidung"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mertens-rechtsanwalt.de/en/online-divorce"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mertens-rechtsanwalt.de/ru/online-divorce"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mertens-rechtsanwalt.de/online-scheidung"/>
+  </url>
+  <url>
+    <loc>https://mertens-rechtsanwalt.de/en/online-divorce</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mertens-rechtsanwalt.de/online-scheidung"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mertens-rechtsanwalt.de/en/online-divorce"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mertens-rechtsanwalt.de/ru/online-divorce"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mertens-rechtsanwalt.de/online-scheidung"/>
+  </url>
+  <url>
+    <loc>https://mertens-rechtsanwalt.de/ru/online-divorce</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mertens-rechtsanwalt.de/online-scheidung"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mertens-rechtsanwalt.de/en/online-divorce"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mertens-rechtsanwalt.de/ru/online-divorce"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mertens-rechtsanwalt.de/online-scheidung"/>
   </url>
 </urlset>

@@ -1,7 +1,7 @@
 <?php
 /* =========================================================
    Formularversand – Rechtsanwalt Richard Mertens
-   Kontaktformular und Online-Formular Scheidung (online-scheidung.html).
+   Kontaktformular und Online-Formular Scheidung (online-scheidung.html, en/ und ru/online-divorce.html).
    Versand direkt über den STRATO-Webspace, ohne Drittanbieter.
    Es werden KEINE Formulardaten auf dem Server gespeichert –
    die Anfrage geht ausschließlich per E-Mail an die Kanzlei.
@@ -94,9 +94,10 @@ $lang = in_array($lang, ['en', 'ru'], true) ? $lang : 'de';
 
 // Welches Formular? Auch hier hilft bei leerem $_POST die aufrufende Seite.
 $isDivorce = ($_POST['formular'] ?? '') === 'scheidung'
-    || (empty($_POST) && str_contains((string)parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH), 'online-scheidung'));
+    || (empty($_POST) && preg_match('#/online-(scheidung|divorce)#', (string)parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH)) === 1);
 
 const LANG_NAMES = ['de' => 'Deutsch', 'en' => 'Englisch', 'ru' => 'Russisch'];
+const DIVORCE_PAGES = ['de' => 'online-scheidung', 'en' => 'en/online-divorce', 'ru' => 'ru/online-divorce'];
 const TARGETS    = [   // ohne JavaScript: Bestätigungsseite bzw. zurück zum Formular
     'de' => ['danke', './#anfrage'],
     'en' => ['en/thank-you', 'en/#enquiry'],
@@ -113,7 +114,7 @@ function respond(bool $ok, string $message, bool $json, bool $sent = false): nev
         http_response_code($ok ? 200 : 400);
         echo json_encode(['success' => $ok, 'sent' => $sent, 'message' => $message], JSON_UNESCAPED_UNICODE);
     } else {
-        header('Location: ' . ($isDivorce && !$ok ? 'online-scheidung' : TARGETS[$lang][$ok ? 0 : 1]), true, 303);
+        header('Location: ' . ($isDivorce && !$ok ? DIVORCE_PAGES[$lang] : TARGETS[$lang][$ok ? 0 : 1]), true, 303);
     }
     exit;
 }
@@ -156,6 +157,11 @@ if ($ts > 0 && (time() - intdiv($ts, 1000)) < MIN_SECONDS) {
 }
 
 /* ---------- Eingaben prüfen ---------- */
+$required = [
+    'de' => 'Bitte füllen Sie alle Pflichtfelder aus.',
+    'en' => 'Please fill in all required fields.',
+    'ru' => 'Пожалуйста, заполните все обязательные поля.',
+][$lang];
 $clean = static fn(string $key, int $max): string =>
     mb_substr(trim(str_replace(["\r", "\n"], ' ', is_string($_POST[$key] ?? '') ? (string)($_POST[$key] ?? '') : '')), 0, $max);
 
@@ -168,17 +174,25 @@ $message = mb_substr(trim(is_string($_POST['message'] ?? '') ? (string)($_POST['
 if ($isDivorce) {
     foreach (DIVORCE_REQUIRED as $key) {
         if ($clean($key, 300) === '') {
-            respond(false, 'Bitte füllen Sie alle Pflichtfelder aus.', $wantsJson);
+            respond(false, $required, $wantsJson);
         }
     }
 } elseif ($name === '' || $message === '' || !in_array($topic, TOPICS, true)) {
-    respond(false, 'Bitte füllen Sie alle Pflichtfelder aus.', $wantsJson);
+    respond(false, $required, $wantsJson);
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    respond(false, 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', $wantsJson);
+    respond(false, [
+        'de' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+        'en' => 'Please enter a valid email address.',
+        'ru' => 'Пожалуйста, введите корректный адрес электронной почты.',
+    ][$lang], $wantsJson);
 }
 if (!$isDivorce && $phone !== '' && !preg_match('/^[0-9 +()\/.\-]{5,40}$/', $phone)) {
-    respond(false, 'Bitte prüfen Sie die Telefonnummer.', $wantsJson);
+    respond(false, [
+        'de' => 'Bitte prüfen Sie die Telefonnummer.',
+        'en' => 'Please check the phone number.',
+        'ru' => 'Пожалуйста, проверьте номер телефона.',
+    ][$lang], $wantsJson);
 }
 
 /* ---------- Anhänge prüfen ---------- */
@@ -220,7 +234,7 @@ if (is_array($upload) && is_array($upload['name'])) {
 /* ---------- E-Mail an die Kanzlei ---------- */
 $subject = mb_encode_mimeheader(
     $isDivorce
-        ? 'Neues Scheidungsformular: ' . $clean('vorname', 60) . ' ' . $clean('nachname', 60)
+        ? 'Neues Scheidungsformular' . ($lang !== 'de' ? ' (' . LANG_NAMES[$lang] . ')' : '') . ': ' . $clean('vorname', 60) . ' ' . $clean('nachname', 60)
         : 'Neue Anfrage über die Website' . ($lang !== 'de' ? ' (' . LANG_NAMES[$lang] . ')' : '') . ': ' . $topic,
     'UTF-8',
     'B'
@@ -231,7 +245,8 @@ $fileList = $attachments ? implode(', ', array_column($attachments, 'name')) : '
 
 if ($isDivorce) {
     $body = "Neues Online-Formular Scheidung\n"
-          . "=====================================\n";
+          . "=====================================\n"
+          . 'Sprache des Formulars: ' . LANG_NAMES[$lang] . "\n";
     foreach (DIVORCE_FIELDS as $section => $fields) {
         $body .= "\n" . mb_strtoupper($section) . "\n";
         foreach ($fields as $key => $label) {

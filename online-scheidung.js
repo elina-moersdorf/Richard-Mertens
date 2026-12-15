@@ -1,5 +1,5 @@
 /* =========================================================
-   Online-Formular Scheidung: fünf Schritte und Zusatzfragen
+   Online-Formular Scheidung (DE/EN/RU): fünf Schritte und Zusatzfragen
    Prüfen und Senden übernimmt script.js (gemeinsam mit dem Kontaktformular).
    Es wird nichts im Browser gespeichert.
    ========================================================= */
@@ -16,6 +16,10 @@
   const progress = document.querySelector('.fprog');
   const bar = document.querySelector('.fprog__bar span');
   const nav = document.querySelector('.site-nav');
+  const stepText = {
+    en: (i, n) => `Step ${i} of ${n}`,
+    ru: (i, n) => `Шаг ${i} из ${n}`,
+  }[document.documentElement.lang] || ((i, n) => `Schritt ${i} von ${n}`);
   let current = 0;
   let reached = 0;   // weitester Schritt, der schon geöffnet war
 
@@ -34,7 +38,7 @@
       else item.removeAttribute('aria-current');
       item.disabled = i > reached;
     });
-    count.textContent = `Schritt ${index + 1} von ${steps.length}`;
+    count.textContent = stepText(index + 1, steps.length);
     name.textContent = items[index].querySelector('.fnav__label').textContent;
     bar.style.width = `${((index + 1) / steps.length) * 100}%`;
     if (move) {

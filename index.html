@@ -23,7 +23,10 @@
   <meta property="og:description" content="Rechtsanwalt mit Schwerpunkt Familienrecht am Kurfürstendamm: Scheidung, Unterhalt, Vermögen und internationale Familiensachen – in Berlin oder online.">
   <meta property="og:url" content="https://mertens-rechtsanwalt.de/">
   <meta property="og:image" content="https://mertens-rechtsanwalt.de/assets/img/richard-hero-1600.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1067">
   <meta property="og:image:alt" content="Rechtsanwalt Richard Mertens in seiner Kanzlei am Kurfürstendamm in Berlin">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:locale:alternate" content="ru_RU">
@@ -37,32 +40,81 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LegalService",
-    "name": "Rechtsanwalt Richard Mertens, LL.M.",
-    "description": "Rechtsanwalt mit Schwerpunkt Familienrecht in Berlin",
-    "url": "https://mertens-rechtsanwalt.de/",
-    "image": "https://mertens-rechtsanwalt.de/assets/img/richard-hero-1600.jpg",
-    "telephone": "+49 30 98312332",
-    "email": "info@mertens-rechtsanwalt.de",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Kurfürstendamm 216",
-      "postalCode": "10719",
-      "addressLocality": "Berlin",
-      "addressCountry": "DE"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Berlin"
-    },
-    "knowsLanguage": [
-      "de",
-      "en",
-      "ru"
-    ],
-    "sameAs": [
-      "https://www.anwalt.de/richard-mertens",
-      "https://www.linkedin.com/in/richard-mertens-ll-m-89aaa8364/"
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": "https://mertens-rechtsanwalt.de/#kanzlei",
+        "name": "Rechtsanwalt Richard Mertens, LL.M.",
+        "description": "Rechtsanwalt mit Schwerpunkt Familienrecht in Berlin",
+        "url": "https://mertens-rechtsanwalt.de/",
+        "image": "https://mertens-rechtsanwalt.de/assets/img/richard-hero-1600.jpg",
+        "telephone": "+49 30 98312332",
+        "email": "info@mertens-rechtsanwalt.de",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kurfürstendamm 216",
+          "postalCode": "10719",
+          "addressLocality": "Berlin",
+          "addressCountry": "DE"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Berlin"
+          },
+          {
+            "@type": "Country",
+            "name": "Deutschland"
+          }
+        ],
+        "knowsLanguage": [
+          "de",
+          "en",
+          "ru"
+        ],
+        "sameAs": [
+          "https://www.anwalt.de/richard-mertens",
+          "https://www.linkedin.com/in/richard-mertens-ll-m-89aaa8364/"
+        ],
+        "knowsAbout": [
+          "Scheidung",
+          "Unterhalt",
+          "Zugewinnausgleich",
+          "Sorge- und Umgangsrecht",
+          "Internationales Familienrecht",
+          "Gewaltschutz"
+        ],
+        "founder": {
+          "@type": "Person",
+          "@id": "https://mertens-rechtsanwalt.de/#richard-mertens",
+          "name": "Richard Mertens",
+          "honorificSuffix": "LL.M.",
+          "jobTitle": "Rechtsanwalt",
+          "knowsLanguage": [
+            "de",
+            "en",
+            "ru"
+          ],
+          "sameAs": [
+            "https://www.anwalt.de/richard-mertens",
+            "https://www.linkedin.com/in/richard-mertens-ll-m-89aaa8364/"
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mertens-rechtsanwalt.de/#website",
+        "url": "https://mertens-rechtsanwalt.de/",
+        "name": "Rechtsanwalt Richard Mertens",
+        "inLanguage": [
+          "de",
+          "en",
+          "ru"
+        ],
+        "publisher": {
+          "@id": "https://mertens-rechtsanwalt.de/#kanzlei"
+        }
+      }
     ]
   }
   </script>

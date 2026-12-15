@@ -100,9 +100,9 @@ $isDivorce = ($_POST['formular'] ?? '') === 'scheidung'
 
 const LANG_NAMES = ['de' => 'Deutsch', 'en' => 'Englisch', 'ru' => 'Russisch'];
 const TARGETS    = [   // ohne JavaScript: Bestätigungsseite bzw. zurück zum Formular
-    'de' => ['danke.html', './#anfrage'],
-    'en' => ['en/thank-you.html', 'en/#enquiry'],
-    'ru' => ['ru/thank-you.html', 'ru/#enquiry'],
+    'de' => ['danke', './#anfrage'],
+    'en' => ['en/thank-you', 'en/#enquiry'],
+    'ru' => ['ru/thank-you', 'ru/#enquiry'],
 ];
 
 // $sent = true nur, wenn die E-Mail wirklich verschickt wurde (nicht bei der Schein-Erfolgsmeldung

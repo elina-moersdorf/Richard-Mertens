@@ -6,11 +6,12 @@
   </FilesMatch>
 </IfModule>
 
-# Scheidungsformular ohne „.html“ in der Adresse: /online-scheidung
+# Adressen ohne „.html“, z. B. /online-scheidung, /impressum, /en/privacy.
+# Neue Unterseiten hier in BEIDEN Regeln ergänzen.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # alte Adresse dauerhaft weiterleiten (nur direkte Aufrufe, sonst Endlosschleife)
-  RewriteCond %{THE_REQUEST} \s/online-scheidung\.html[\s?]
-  RewriteRule ^online-scheidung\.html$ https://mertens-rechtsanwalt.de/online-scheidung [R=301,L]
-  RewriteRule ^online-scheidung$ online-scheidung.html [L]
+  # alte Adressen dauerhaft weiterleiten (nur direkte Aufrufe, sonst Endlosschleife)
+  RewriteCond %{THE_REQUEST} \.html[\s?]
+  RewriteRule ^(online-scheidung|impressum|datenschutz|danke|(?:en|ru)/(?:legal-notice|privacy|thank-you))\.html$ https://mertens-rechtsanwalt.de/$1 [R=301,L]
+  RewriteRule ^(online-scheidung|impressum|datenschutz|danke|(?:en|ru)/(?:legal-notice|privacy|thank-you))$ $1.html [L]
 </IfModule>

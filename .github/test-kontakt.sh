@@ -23,8 +23,8 @@ expect 'Anliegen: Scheidung' "$(cat "$tmp/mail.txt")"
 
 # 2. Scheidungsformular mit Anhang
 out=$(send -F formular=scheidung -F vorname=Jörg -F nachname=Müller -F email=test@example.org \
-  -F p_vorname=Eva -F p_nachname=Test -F netto=2400 -F p_netto=2000 -F schwanger=Nein \
-  -F 'kontaktweg[]=E-Mail' -F 'kontaktweg[]=Post' -F message=Hallo -F "anhang[]=@$tmp/test.pdf")
+  -F p_vorname=Eva -F p_nachname=Test -F phone='030 123456' -F tr_datum='Mai 2025' -F netto=2400 -F p_netto=2000 -F schwanger=Nein \
+  -F message=Hallo -F "anhang[]=@$tmp/test.pdf")
 expect '"sent":true' "$out"
 mail=$(cat "$tmp/mail.txt")
 expect 'Reply-To: test@example.org' "$mail"
@@ -32,12 +32,21 @@ subject=$(python3 -c 'import sys, email, email.policy; print(email.message_from_
 expect 'Neues Scheidungsformular: Jörg Müller' "$subject"
 expect 'EINKOMMEN UND REGELUNGEN' "$mail"
 expect 'Monatliches Nettoeinkommen Ehepartner: 2000' "$mail"
-expect 'Gewünschter Kontaktweg: E-Mail, Post' "$mail"
+expect 'Datum der Trennung: Mai 2025' "$mail"
 expect 'filename="test.pdf"' "$mail"
 
 # 3. Pflichtfeld fehlt
 out=$(send -F formular=scheidung -F vorname=Max -F email=test@example.org)
 expect '"success":false' "$out"
+# … auch Telefon und Trennungsdatum sind Pflicht
+for feld in phone tr_datum; do
+  args=()
+  for f in vorname nachname phone p_vorname p_nachname tr_datum netto p_netto; do
+    [ "$f" = "$feld" ] || args+=(-F "$f=x")
+  done
+  out=$(send -F formular=scheidung -F email=test@example.org "${args[@]}")
+  expect 'Pflichtfelder' "$out"
+done
 [ ! -f "$tmp/mail.txt" ] || { echo 'FEHLER: Mail trotz fehlender Pflichtfelder'; exit 1; }
 
 if grep -E 'Warning|Notice|Deprecated|Fatal' "$tmp/server.log"; then exit 1; fi

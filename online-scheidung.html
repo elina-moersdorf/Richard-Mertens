@@ -198,8 +198,8 @@
                   <input id="s-email" name="email" type="email" autocomplete="email" maxlength="160" required>
                 </div>
                 <div class="field">
-                  <label for="s-phone">Telefon</label>
-                  <input id="s-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" inputmode="tel">
+                  <label for="s-phone">Telefon <span class="field__req" aria-hidden="true">*</span></label>
+                  <input id="s-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required inputmode="tel">
                 </div>
               </div>
               <div class="fstep__nav">
@@ -321,8 +321,8 @@
               <h3 class="fstep__sub">Trennung</h3>
               <div class="field-row">
                 <div class="field">
-                  <label for="s-tr_datum">Datum der Trennung</label>
-                  <input id="s-tr_datum" name="tr_datum" type="text" autocomplete="off" maxlength="60" placeholder="TT.MM.JJJJ">
+                  <label for="s-tr_datum">Datum der Trennung <span class="field__req" aria-hidden="true">*</span></label>
+                  <input id="s-tr_datum" name="tr_datum" type="text" autocomplete="off" maxlength="60" required placeholder="TT.MM.JJJJ">
                 </div>
                 <div class="field">
                   <label for="s-tr_ort">Letzter gemeinsamer Aufenthaltsort</label>
@@ -470,14 +470,6 @@
                 <input id="s-files" name="anhang[]" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" aria-describedby="s-files-hint">
                 <p class="field__hint" id="s-files-hint">Zum Beispiel Heiratsurkunde oder Ehevertrag. Bis zu 5 Dateien (PDF, JPG, PNG, Word), zusammen höchstens 15&nbsp;MB.</p>
               </div>
-              <fieldset class="choices">
-                <legend>Wie darf ich mich bei Ihnen melden?</legend>
-                <div class="choices__row">
-                  <label class="choice"><input type="checkbox" name="kontaktweg[]" value="E-Mail"><span>E-Mail</span></label>
-                  <label class="choice"><input type="checkbox" name="kontaktweg[]" value="Telefon"><span>Telefon</span></label>
-                  <label class="choice"><input type="checkbox" name="kontaktweg[]" value="Post"><span>Post</span></label>
-                </div>
-              </fieldset>
               <p class="fnotice"><strong>Wichtiger Hinweis:</strong> Bitte beachten Sie, dass das Absenden dieses Formulars nicht automatisch eine Mandatsannahme darstellt. Ein Mandatsverhältnis kommt erst zustande, wenn ich dies ausdrücklich bestätige und wir eine schriftliche Mandatsvereinbarung getroffen haben. Das Formular ist auch noch kein Scheidungsantrag bei Gericht.</p>
               <p class="contact-form__note">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>

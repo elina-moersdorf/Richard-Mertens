@@ -83,7 +83,7 @@ const DIVORCE_FIELDS = [
         'wegzug_text'             => 'Erläuterung',
     ],
 ];
-const DIVORCE_REQUIRED = ['vorname', 'nachname', 'email', 'p_vorname', 'p_nachname', 'netto', 'p_netto'];
+const DIVORCE_REQUIRED = ['vorname', 'nachname', 'email', 'phone', 'p_vorname', 'p_nachname', 'tr_datum', 'netto', 'p_netto'];
 
 $wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 // Sprache des Formulars: Deutsch (Startseite), Englisch (/en/) oder Russisch (/ru/).
@@ -241,9 +241,7 @@ if ($isDivorce) {
             $body .= "{$label}: " . ($value !== '' ? $value : '–') . "\n";
         }
     }
-    $ways = array_intersect(['E-Mail', 'Telefon', 'Post'], (array)($_POST['kontaktweg'] ?? []));
     $body .= "\nWÜNSCHE UND ANMERKUNGEN\n" . ($message !== '' ? $message : '–') . "\n\n"
-           . 'Gewünschter Kontaktweg: ' . ($ways ? implode(', ', $ways) : '–') . "\n"
            . "Anhänge: {$fileList}\n\n"
            . $sentAt;
 } else {

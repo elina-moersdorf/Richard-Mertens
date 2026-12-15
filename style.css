@@ -460,6 +460,38 @@ html.lenis body { height: auto; }
 
   .site-nav__actions .icon-btn { display: none; }
 }
+/* Handy und Tablet: Menü klappt unter der Navigation auf (nur mit JavaScript) */
+.menu-btn { cursor: pointer; background: none; }
+html:not(.js) .menu-btn,
+.menu-btn__close,
+.menu-btn[aria-expanded="true"] .menu-btn__open { display: none; }
+.menu-btn[aria-expanded="true"] .menu-btn__close { display: block; }
+@media (max-width: 1099.98px) {
+  .site-nav.is-open .site-nav__links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: block;
+    max-height: calc(100vh - var(--nav-h));
+    max-height: calc(100dvh - var(--nav-h));
+    padding: 4px var(--page-pad) 16px;
+    overflow-y: auto;
+    background: var(--rm-night);
+    border-bottom: 1px solid var(--rm-gold);
+  }
+  .site-nav__links li + li { border-top: 1px solid var(--rm-deep-line); }
+  .site-nav__links a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font: 500 18px/1.3 var(--font-sans);
+    color: var(--rm-white);
+    text-decoration: none;
+  }
+  .site-nav__links a:hover,
+  .site-nav__links a[aria-current="page"] { color: var(--rm-gold-light); }
+}
 /* schmale Laptops: Menüpunkte enger, damit alle in eine Zeile passen */
 @media (min-width: 1100px) and (max-width: 1279px) {
   .site-nav__inner { gap: 24px; }

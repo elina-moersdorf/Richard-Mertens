@@ -26,7 +26,7 @@
 
   <link rel="preload" href="fonts/SourceSerif4-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/SourceSans3-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
 
 </head>
 <body>
@@ -61,7 +61,7 @@
         <span class="brand__sub">Rechtsanwalt · Berlin</span>
       </a>
 
-      <ul class="site-nav__links">
+      <ul class="site-nav__links" id="menu">
         <li><a href="./#leistungen">Leistungen</a></li>
         <li><a href="./#ablauf">Ablauf</a></li>
         <li><a href="./#ueber-mich">Über mich</a></li>
@@ -72,6 +72,11 @@
       <div class="site-nav__actions">
         <div class="lang-switch lang-switch--nav" role="navigation" aria-label="Sprache wählen / Choose language / Выбор языка"><a href="online-scheidung" lang="de" hreflang="de" aria-current="true" aria-label="Deutsch">DE</a><span class="lang-switch__sep" aria-hidden="true">|</span><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a><span class="lang-switch__sep" aria-hidden="true">|</span><a href="ru/" lang="ru" hreflang="ru" aria-label="Русский">RU</a></div>
         <a class="btn btn--primary btn--sm" href="./#anfrage"><span>Anfrage<span class="hide-xs"> senden</span></span></a>
+        <!-- Menü auf Handy und Tablet (unter 1100 px, script.js) -->
+        <button class="icon-btn menu-btn" type="button" aria-label="Menü" aria-controls="menu" aria-expanded="false">
+          <svg class="icon menu-btn__open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          <svg class="icon menu-btn__close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
     </nav>
   </header>
@@ -537,6 +542,6 @@
   </footer>
 
   <script src="online-scheidung.js?v=2" defer></script>
-  <script src="script.js?v=24" defer></script>
+  <script src="script.js?v=25" defer></script>
 </body>
 </html>

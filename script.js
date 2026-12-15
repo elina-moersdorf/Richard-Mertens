@@ -82,6 +82,27 @@
   /* ---------- Anker-Links (Navigation, CTAs, Skip-Link) ---------- */
   const nav = document.querySelector('.site-nav');
 
+  /* ---------- Menü auf Handy und Tablet ---------- */
+  const menuBtn = document.querySelector('.menu-btn');
+  if (menuBtn) {
+    const setMenu = (open) => {
+      nav.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    };
+    const isOpen = () => nav.classList.contains('is-open');
+    menuBtn.addEventListener('click', () => setMenu(!isOpen()));
+    // schließen: nach Auswahl, beim Tippen daneben, mit Esc oder wenn das Desktop-Menü erscheint
+    document.addEventListener('click', (event) => {
+      if (isOpen() && !menuBtn.contains(event.target) && (event.target.closest('a') || !nav.contains(event.target))) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      setMenu(false);
+      menuBtn.focus();
+    });
+    window.matchMedia('(min-width: 1100px)').addEventListener('change', () => setMenu(false));
+  }
+
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;

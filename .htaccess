@@ -9,5 +9,8 @@
 # Scheidungsformular ohne „.html“ in der Adresse: /online-scheidung
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # alte Adresse dauerhaft weiterleiten (nur direkte Aufrufe, sonst Endlosschleife)
+  RewriteCond %{THE_REQUEST} \s/online-scheidung\.html[\s?]
+  RewriteRule ^online-scheidung\.html$ https://mertens-rechtsanwalt.de/online-scheidung [R=301,L]
   RewriteRule ^online-scheidung$ online-scheidung.html [L]
 </IfModule>

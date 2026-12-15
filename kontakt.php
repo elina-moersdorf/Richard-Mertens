@@ -115,7 +115,7 @@ function respond(bool $ok, string $message, bool $json, bool $sent = false): nev
         http_response_code($ok ? 200 : 400);
         echo json_encode(['success' => $ok, 'sent' => $sent, 'message' => $message], JSON_UNESCAPED_UNICODE);
     } else {
-        header('Location: ' . ($isDivorce && !$ok ? 'online-scheidung.html' : TARGETS[$lang][$ok ? 0 : 1]), true, 303);
+        header('Location: ' . ($isDivorce && !$ok ? 'online-scheidung' : TARGETS[$lang][$ok ? 0 : 1]), true, 303);
     }
     exit;
 }

@@ -222,7 +222,7 @@ if (is_array($upload) && is_array($upload['name'])) {
 /* ---------- E-Mail an die Kanzlei ---------- */
 $subject = mb_encode_mimeheader(
     $isDivorce
-        ? 'Neues Online-Formular Scheidung über die Website'
+        ? 'Neues Scheidungsformular: ' . $clean('vorname', 60) . ' ' . $clean('nachname', 60)
         : 'Neue Anfrage über die Website' . ($lang !== 'de' ? ' (' . LANG_NAMES[$lang] . ')' : '') . ': ' . $topic,
     'UTF-8',
     'B'

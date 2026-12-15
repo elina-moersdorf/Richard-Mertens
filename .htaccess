@@ -5,3 +5,9 @@
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 </IfModule>
+
+# Scheidungsformular ohne „.html“ in der Adresse: /online-scheidung
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^online-scheidung$ online-scheidung.html [L]
+</IfModule>

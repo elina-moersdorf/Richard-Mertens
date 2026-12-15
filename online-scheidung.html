@@ -26,7 +26,7 @@
 
   <link rel="preload" href="fonts/SourceSerif4-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/SourceSans3-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=32">
 
 </head>
 <body>
@@ -251,33 +251,18 @@
                 <label for="s-p_staat">Staatsangehörigkeit(en)</label>
                 <input id="s-p_staat" name="p_staat" type="text" autocomplete="off" maxlength="160">
               </div>
-              <fieldset class="choices">
-                <legend>Hat Ihr Ehepartner dieselbe Anschrift wie Sie?</legend>
-                <div class="choices__row">
-                  <label class="choice"><input type="radio" name="p_anschrift_gleich" value="Ja"><span>Ja</span></label>
-                  <label class="choice"><input type="radio" name="p_anschrift_gleich" value="Nein"><span>Nein</span></label>
-                </div>
-              </fieldset>
-              <div class="cond" data-when="p_anschrift_gleich" data-is="Nein">
-                <div class="field-row">
-                  <div class="field">
-                    <label for="s-p_strasse">Straße und Hausnummer</label>
-                    <input id="s-p_strasse" name="p_strasse" type="text" autocomplete="off" maxlength="160">
-                  </div>
-                  <div class="field">
-                    <label for="s-p_ort">PLZ und Ort</label>
-                    <input id="s-p_ort" name="p_ort" type="text" autocomplete="off" maxlength="160">
-                  </div>
-                </div>
-              </div>
-              <div class="field-row">
+              <label class="check">
+                <input type="checkbox" name="p_anschrift_gleich" value="Ja">
+                <span>Mein Ehepartner hat dieselbe Anschrift wie ich</span>
+              </label>
+              <div class="field-row" data-hide-if="p_anschrift_gleich">
                 <div class="field">
-                  <label for="s-p_email">E-Mail</label>
-                  <input id="s-p_email" name="p_email" type="email" autocomplete="off" maxlength="160">
+                  <label for="s-p_strasse">Straße und Hausnummer</label>
+                  <input id="s-p_strasse" name="p_strasse" type="text" autocomplete="off" maxlength="160">
                 </div>
                 <div class="field">
-                  <label for="s-p_phone">Telefon</label>
-                  <input id="s-p_phone" name="p_phone" type="tel" autocomplete="off" maxlength="40" inputmode="tel">
+                  <label for="s-p_ort">PLZ und Ort</label>
+                  <input id="s-p_ort" name="p_ort" type="text" autocomplete="off" maxlength="160">
                 </div>
               </div>
               <div class="fstep__nav">
@@ -372,7 +357,7 @@
             <section class="fstep" aria-labelledby="schritt-4-titel">
               <header class="fstep__head">
                 <h2 class="fstep__title" id="schritt-4-titel" tabindex="-1">Einkommen und Regelungen</h2>
-                <p class="fstep__lead">Die Einkommen brauche ich, um die voraussichtlichen Kosten einzuschätzen.</p>
+                <p class="fstep__lead">Das Einkommen benötige ich, um die voraussichtlichen Anwalts-/Gerichtskosten abschätzen zu können.</p>
               </header>
               <h3 class="fstep__sub">Monatliches Nettoeinkommen</h3>
               <div class="field-row">
@@ -471,7 +456,10 @@
                 <input id="s-files" name="anhang[]" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" aria-describedby="s-files-hint">
                 <p class="field__hint" id="s-files-hint">Zum Beispiel Heiratsurkunde oder Ehevertrag. Bis zu 5 Dateien (PDF, JPG, PNG, Word), zusammen höchstens 15&nbsp;MB.</p>
               </div>
-              <p class="fnotice"><strong>Wichtiger Hinweis:</strong> Bitte beachten Sie, dass das Absenden dieses Formulars nicht automatisch eine Mandatsannahme darstellt. Ein Mandatsverhältnis kommt erst zustande, wenn ich dies ausdrücklich bestätige und wir eine schriftliche Mandatsvereinbarung getroffen haben. Das Formular ist auch noch kein Scheidungsantrag bei Gericht.</p>
+              <div class="fnotice">
+                <p><strong>Wichtiger Hinweis:</strong> Bitte beachten Sie, dass das Absenden dieses Formulars nicht automatisch eine Mandatsannahme darstellt. Ein Mandatsverhältnis kommt erst zustande, wenn ich dies ausdrücklich bestätige und wir eine schriftliche Mandatsvereinbarung getroffen haben. Das Formular ist auch noch kein Scheidungsantrag bei Gericht.</p>
+                <p><strong>So geht es weiter:</strong> Ich prüfe Ihre Angaben und melde mich bei Ihnen. Anschließend vereinbaren wir ein Beratungsgespräch. Darin kläre ich Sie umfassend über die Folgen von Trennung und Scheidung auf und bespreche mit Ihnen die nächsten Schritte.</p>
+              </div>
               <p class="contact-form__note">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 <span>Ihre Angaben werden vertraulich behandelt. Hinweise zum Datenschutz finden Sie in der <a href="datenschutz" target="_blank">Datenschutzerklärung</a>.</span>
@@ -541,7 +529,7 @@
     </div>
   </footer>
 
-  <script src="online-scheidung.js?v=2" defer></script>
+  <script src="online-scheidung.js?v=3" defer></script>
   <script src="script.js?v=25" defer></script>
 </body>
 </html>

@@ -23,7 +23,7 @@ expect 'Anliegen: Scheidung' "$(cat "$tmp/mail.txt")"
 
 # 2. Scheidungsformular mit Anhang
 out=$(send -F formular=scheidung -F vorname=Jörg -F nachname=Müller -F email=test@example.org \
-  -F p_vorname=Eva -F p_nachname=Test -F phone='030 123456' -F tr_datum='Mai 2025' -F netto=2400 -F p_netto=2000 -F schwanger=Nein \
+  -F p_vorname=Eva -F p_nachname=Test -F p_strasse='Testweg 1' -F phone='030 123456' -F tr_datum='Mai 2025' -F netto=2400 -F p_netto=2000 -F schwanger=Nein \
   -F message=Hallo -F "anhang[]=@$tmp/test.pdf")
 expect '"sent":true' "$out"
 mail=$(cat "$tmp/mail.txt")
@@ -31,6 +31,7 @@ expect 'Reply-To: test@example.org' "$mail"
 subject=$(python3 -c 'import sys, email, email.policy; print(email.message_from_binary_file(open(sys.argv[1], "rb"), policy=email.policy.default)["subject"])' "$tmp/mail.txt")
 expect 'Neues Scheidungsformular: Jörg Müller' "$subject"
 expect 'EINKOMMEN UND REGELUNGEN' "$mail"
+expect 'Straße und Hausnummer: Testweg 1' "$mail"
 expect 'Monatliches Nettoeinkommen Ehepartner: 2000' "$mail"
 expect 'Datum der Trennung: Mai 2025' "$mail"
 expect 'filename="test.pdf"' "$mail"

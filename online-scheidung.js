@@ -79,9 +79,14 @@
       box.classList.toggle('is-open', open);
       box.querySelectorAll('input, textarea').forEach((field) => { field.disabled = !open; });
     });
+    // umgekehrt: Felder sind sichtbar, bis das Kästchen angehakt ist (gleiche Anschrift)
+    form.querySelectorAll('[data-hide-if]').forEach((box) => {
+      box.hidden = form.querySelector(`input[name="${box.dataset.hideIf}"]`).checked;
+      box.querySelectorAll('input').forEach((field) => { field.disabled = box.hidden; });
+    });
   };
   form.addEventListener('change', (event) => {
-    if (event.target.type === 'radio') syncConditions();
+    if (event.target.matches('[type="radio"], [type="checkbox"]')) syncConditions();
   });
 
   // Geburtsdaten: Punkte beim Tippen ergänzen (TT.MM.JJJJ)

@@ -52,11 +52,9 @@ const DIVORCE_FIELDS = [
         'p_geburtsdatum'     => 'Geburtsdatum',
         'p_geburtsort'       => 'Geburtsort',
         'p_staat'            => 'Staatsangehörigkeit(en)',
-        'p_anschrift_gleich' => 'Dieselbe Anschrift',
+        'p_anschrift_gleich' => 'Dieselbe Anschrift wie antragstellende Person',
         'p_strasse'          => 'Straße und Hausnummer',
         'p_ort'              => 'PLZ und Ort',
-        'p_email'            => 'E-Mail',
-        'p_phone'            => 'Telefon',
     ],
     'Ehe und Trennung' => [
         'ehe_datum'          => 'Datum der Eheschließung',

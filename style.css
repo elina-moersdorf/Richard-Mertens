@@ -1851,6 +1851,36 @@ html:not(.js) .fstep__nav [data-next] { display: none; }
 }
 .choice input:focus-visible + span { outline: 2px solid var(--rm-gold); outline-offset: 2px; }
 
+/* Kästchen zum Anhaken */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-block: 10px;
+  font: 400 17px/1.4 var(--font-sans);
+  color: var(--rm-ink);
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid var(--rm-ink-2);
+  border-radius: 0;
+  background: var(--rm-white) center / 18px no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.check:hover input { border-color: var(--rm-gold); }
+.check input:checked {
+  border-color: var(--rm-night);
+  background-color: var(--rm-night);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+.check input:focus-visible { outline: 2px solid var(--rm-gold); outline-offset: 2px; }
+
 /* Zusatzfragen, die erst nach einer bestimmten Antwort erscheinen */
 .cond { display: grid; gap: 20px; padding-left: 18px; border-left: 2px solid var(--rm-gold); }
 .js .cond:not(.is-open) { display: none; }
@@ -1864,6 +1894,7 @@ html:not(.js) .fstep__nav [data-next] { display: none; }
   line-height: 1.55;
   color: var(--rm-ink);
 }
+.fnotice p + p { margin-top: 14px; }
 .fdone {
   display: grid;
   gap: 14px;
